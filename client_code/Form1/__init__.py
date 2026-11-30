@@ -1,4 +1,4 @@
-from ._anvil_designer import HomepageTemplate
+from ._anvil_designer import Form1Template
 from anvil import *
 from ..Cart import Cart
 
@@ -53,7 +53,7 @@ PICKUP_TIME_OPTIONS = [
 ]
 
 
-class Homepage(HomepageTemplate):
+class Form1(Form1Template):
   def __init__(self, **properties):
     # Set Form properties and Data Bindings.
     super().__init__(**properties)
