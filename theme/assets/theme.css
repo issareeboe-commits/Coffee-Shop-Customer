@@ -516,6 +516,56 @@ color: %color:On Primary Container%;
   color: %color:On Surface Variant%;
 }
 
+.anvil-role-payment-instruction {
+  margin: 8px 0 16px;
+  color: %color:On Surface%;
+  font-weight: 600;
+}
+
+.anvil-role-order-status-message {
+  margin-bottom: 12px;
+  color: %color:Primary%;
+  font-weight: 600;
+}
+
+.anvil-role-order-status-steps {
+  margin: 8px 0 16px;
+  padding: 12px 16px;
+  border: 1px solid %color:Surface Variant%;
+  border-radius: 12px;
+  background-color: %color:Surface%;
+  color: %color:On Surface%;
+  font-size: 16px;
+  line-height: 2;
+  white-space: pre-line;
+}
+
+.anvil-notification.anvil-role-cart-added,
+.anvil-notification.anvil-role-order-confirmed {
+  border: 1px solid #000000;
+  border-radius: 12px;
+  background-color: #000000;
+  color: #FFFFFF;
+}
+
+.anvil-role-cart-action-button > .btn,
+.anvil-role-cart-confirm-button > .btn {
+  margin-top: 12px;
+  border-radius: 999px;
+}
+
+.anvil-role-cart-action-button > .btn {
+  border: 1px solid %color:Outline%;
+  background-color: %color:Secondary Container%;
+  color: %color:On Secondary Container%;
+}
+
+.anvil-role-cart-confirm-button > .btn {
+  border: 0;
+  background-color: %color:Primary%;
+  color: %color:On Primary%;
+}
+
 @media (max-width: 600px) {
   .anvil-role-menu-category-grid > div {
     grid-template-columns: 1fr;
@@ -579,6 +629,10 @@ color: %color:On Primary Container%;
 .app-bar input.anvil-component, .app-bar .anvil-component input {
   line-height: 30px;
   color: white;
+}
+
+.app-bar .title input.anvil-role-coffee-shop-title {
+  color: %color:Primary%;
 }
 
 .app-bar select.form-control {

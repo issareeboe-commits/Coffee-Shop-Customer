@@ -15,6 +15,9 @@ class Cart:
       "quantity": 1,
     })
 
+  def clear(self):
+    self._items = []
+
   @property
   def item_count(self):
     return sum(item["quantity"] for item in self._items)
