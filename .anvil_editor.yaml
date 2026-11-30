@@ -4,6 +4,10 @@ unique_ids:
     theme.css: 7M6VXRBGIUJVOGFPGKCVQMX27F6UUGG7
   forms:
     Form1: W2VHJ4ZST64KPQ4CWRY42PCSZ25XXGL2
-  modules: {}
+    Form1.CartItem: '1796052628652.45609534973664867'
+    Form1.MenuCategory: '1796051986524.15723271652910797'
+    Form1.MenuCategory.MenuItem: '1796051986523.5044974933568227'
+  modules:
+    Cart: '1796052559551.2792987972968334'
   scripts: {}
   server_modules: {}

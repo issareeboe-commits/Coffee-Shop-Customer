@@ -1,0 +1,14 @@
+<anvil-form container="HtmlTemplate" prop:html="@theme:standard-page.html">
+  <anvil-component type="ColumnPanel" name="content_panel" prop:col_widths='"{}"' container:slot="default">
+    <anvil-component type="Label" name="label_1" prop:align="center" prop:bold="true" prop:font_size="25" prop:italic="true" prop:text="Welcome to DAYMADE ☕" container:grid_position="HNMLOT,SFHZWK"></anvil-component>
+    <anvil-component type="Label" name="label_2" prop:align="center" prop:text='"\" Good Coffee Good Energy \""' bind:font="self.item['']" container:grid_position="SUAVDO,SUNRSJ"></anvil-component>
+    <anvil-component type="Label" name="label_3" prop:align="center" prop:text="Order Now!" bind:font="self.item['']" container:grid_position="BYPGRX,FHKGLF"></anvil-component>
+  </anvil-component>
+  <anvil-component type="FlowPanel" name="navbar_links" container:slot="nav-right"></anvil-component>
+  <anvil-component type="ColumnPanel" name="column_panel_1" container:slot="left-nav">
+    <anvil-component type="Button" name="menu_button" prop:text="Menu" prop:role="menu-nav-button" prop:icon="fa:book" container:grid_position="ULYBCD,KVQBVM"></anvil-component>
+    <anvil-component type="Button" name="cart_button" prop:text="Cart (0)" prop:role="menu-nav-button" prop:icon="fa:cart-plus" container:grid_position="BNQCYR,LYZCMF"></anvil-component>
+    <anvil-component type="TextBox" name="text_box_1" prop:bold="true" prop:text="Order Confirmation" container:grid_position="GGRYSD,ZTEAOA"></anvil-component>
+    <anvil-component type="TextBox" name="text_box_2" prop:bold="true" prop:text="Order Status" container:grid_position="UDCBFE,IESCOY"></anvil-component>
+  </anvil-component>
+</anvil-form>

@@ -1,0 +1,11 @@
+<div class="menu-item-row">
+  <div class="menu-item-details">
+    <anvil-component type="Label" name="item_name" bind:text="self.item['name']" prop:role="menu-item-name"></anvil-component>
+    <anvil-component type="Label" name="item_price" bind:text="self.item['price_text']" prop:role="menu-item-price"></anvil-component>
+  </div>
+  <div class="menu-item-actions">
+    <anvil-component type="Button" name="single_add_button" prop:text="Add +" prop:role="menu-add-button"></anvil-component>
+    <anvil-component type="Button" name="add_small_button" prop:text="Add S" prop:role="menu-add-button"></anvil-component>
+    <anvil-component type="Button" name="add_large_button" prop:text="Add L" prop:role="menu-add-button"></anvil-component>
+  </div>
+</div>

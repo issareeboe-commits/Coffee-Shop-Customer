@@ -396,6 +396,132 @@ color: %color:On Primary Container%;
   overflow-x: hidden;
 }
 
+.left-nav .anvil-role-menu-nav-button > .btn {
+  width: 100%;
+  text-align: left;
+  background-color: %color:Secondary Container%;
+  color: %color:On Secondary Container%;
+  border: 0;
+  border-radius: 999px;
+}
+
+.left-nav .anvil-role-menu-nav-button > .btn:hover {
+  background: linear-gradient(0deg, %color:Dark Overlay 1%, %color:Dark Overlay 1%), %color:Secondary Container%;
+}
+
+.left-nav .anvil-role-menu-nav-button > .btn:focus-visible {
+  outline: 2px solid %color:Primary%;
+  outline-offset: 2px;
+}
+
+.anvil-role-menu-page-title {
+  color: %color:Primary%;
+  font-size: 30px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.anvil-role-menu-category-grid > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+
+.menu-category-card {
+  min-width: 0;
+  padding: 14px 18px;
+  border: 1px solid %color:Surface Variant%;
+  border-radius: 12px;
+  background-color: %color:Surface%;
+}
+
+.anvil-role-menu-category-title {
+  color: %color:Primary%;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.menu-item-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 7px 0;
+  border-bottom: 1px solid %color:Surface Variant%;
+}
+
+.menu-item-details {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.anvil-role-menu-item-name {
+  font-weight: 500;
+}
+
+.anvil-role-menu-item-price {
+  color: %color:On Surface Variant%;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.menu-item-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.anvil-role-menu-add-button > .btn {
+  min-height: 30px;
+  padding: 4px 12px;
+  border: 1px solid %color:Outline%;
+  border-radius: 999px;
+  background-color: %color:Secondary Container%;
+  color: %color:On Secondary Container%;
+  font-size: 12px;
+}
+
+.anvil-role-menu-add-button > .btn:hover {
+  background: linear-gradient(0deg, %color:Dark Overlay 1%, %color:Dark Overlay 1%), %color:Secondary Container%;
+}
+
+.anvil-role-cart-items > div {
+  display: flex;
+  flex-direction: column;
+}
+
+.cart-item-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid %color:Surface Variant%;
+}
+
+.anvil-role-cart-item-line-total {
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+.anvil-role-cart-total {
+  margin-top: 12px;
+  font-size: 18px;
+  font-weight: 700;
+  text-align: right;
+}
+
+.anvil-role-cart-empty-message {
+  color: %color:On Surface Variant%;
+}
+
+@media (max-width: 600px) {
+  .anvil-role-menu-category-grid > div {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* Components: App Bar */
 .app-bar {
   min-height: 56px;
