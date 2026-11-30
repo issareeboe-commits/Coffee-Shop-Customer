@@ -1,4 +1,4 @@
-from ._anvil_designer import Form1Template
+from ._anvil_designer import HomepageTemplate
 from anvil import *
 from ..Cart import Cart
 
@@ -44,17 +44,30 @@ ORDER_STATUS_STEPS = [
   "Ready for pickup",
   "Completed",
 ]
+LOYALTY_POINTS_PER_CUP = 5
+PICKUP_TIME_OPTIONS = [
+  "Pick Up Now",
+  "30 minutes later",
+  "1 hour later",
+  "Other",
+]
 
 
-class Form1(Form1Template):
+class Homepage(HomepageTemplate):
   def __init__(self, **properties):
     # Set Form properties and Data Bindings.
     super().__init__(**properties)
     self.cart = Cart()
     self.payment_items = []
     self.payment_total = 0
+    self.payment_item_count = 0
     self.order_items = []
     self.order_total = 0
+    self.order_points_earned = 0
+    self.loyalty_points = 0
+    self.pickup_time_choice = PICKUP_TIME_OPTIONS[0]
+    self.custom_pickup_time = ""
+    self.order_pickup_time = ""
 
     # Any code you write here will run before the form opens.
 
@@ -124,6 +137,7 @@ class Form1(Form1Template):
 
     self.payment_items = self.cart.display_items
     self.payment_total = self.cart.total
+    self.payment_item_count = self.cart.item_count
     self.cart.clear()
     self.cart_button.text = "Cart (0)"
     self.show_payment()
@@ -158,6 +172,26 @@ class Form1(Form1Template):
     self.content_panel.add_component(
       Label(text="Total bill: ฿{}".format(self.payment_total), role="cart-total")
     )
+    self.content_panel.add_component(
+      Label(text="Schedule Pickup", role="payment-instruction")
+    )
+    self.pickup_time_dropdown = DropDown(
+      items=PICKUP_TIME_OPTIONS,
+      selected_value=self.pickup_time_choice,
+    )
+    self.pickup_time_dropdown.add_event_handler(
+      "change", self.pickup_time_changed
+    )
+    self.content_panel.add_component(self.pickup_time_dropdown)
+    self.pickup_time_input = TextBox(
+      text=self.custom_pickup_time,
+      placeholder="Enter your pickup time",
+      visible=self.pickup_time_choice == "Other",
+    )
+    self.pickup_time_input.add_event_handler(
+      "change", self.pickup_time_input_changed
+    )
+    self.content_panel.add_component(self.pickup_time_input)
     confirm_button = Button(text="Confirm Order")
     confirm_button.role = "cart-confirm-button"
     confirm_button.add_event_handler(
@@ -170,15 +204,45 @@ class Form1(Form1Template):
     back_button.add_event_handler("click", self.menu_button_click)
     self.content_panel.add_component(back_button)
 
+  def pickup_time_changed(self, **event_args):
+    self.pickup_time_choice = (
+      self.pickup_time_dropdown.selected_value or PICKUP_TIME_OPTIONS[0]
+    )
+    self.pickup_time_input.visible = self.pickup_time_choice == "Other"
+
+  def pickup_time_input_changed(self, **event_args):
+    self.custom_pickup_time = self.pickup_time_input.text.strip()
+
   def payment_confirm_order_click(self, **event_args):
     if not self.payment_items:
       return
 
+    selected_pickup_time = (
+      self.pickup_time_dropdown.selected_value or PICKUP_TIME_OPTIONS[0]
+    )
+    if selected_pickup_time == "Other":
+      custom_pickup_time = self.pickup_time_input.text.strip()
+      if not custom_pickup_time:
+        Notification(
+          "Please enter your pickup time.",
+          timeout=2.5,
+          role="pickup-time-required",
+        ).show()
+        return
+      self.order_pickup_time = custom_pickup_time
+    else:
+      self.order_pickup_time = selected_pickup_time
+
     self.order_items = self.payment_items
     self.order_total = self.payment_total
+    self.order_points_earned = self.payment_item_count * LOYALTY_POINTS_PER_CUP
+    self.loyalty_points += self.order_points_earned
     self.order_status_index = 0
     self.payment_items = []
     self.payment_total = 0
+    self.payment_item_count = 0
+    self.pickup_time_choice = PICKUP_TIME_OPTIONS[0]
+    self.custom_pickup_time = ""
     Notification(
       "Your order has been confirmed!",
       timeout=2.5,
@@ -205,6 +269,12 @@ class Form1(Form1Template):
     self.content_panel.add_component(
       Label(text="Your order has been confirmed.", role="order-status-message")
     )
+    self.content_panel.add_component(
+      Label(
+        text="Pickup time: {}".format(self.order_pickup_time),
+        role="order-status-message",
+      )
+    )
     status_lines = []
     for index, status in enumerate(ORDER_STATUS_STEPS):
       marker = "●" if index == self.order_status_index else "○"
@@ -220,4 +290,12 @@ class Form1(Form1Template):
     self.content_panel.add_component(order_panel)
     self.content_panel.add_component(
       Label(text="Order total: ฿{}".format(self.order_total), role="cart-total")
+    )
+    self.content_panel.add_component(
+      Label(
+        text="Loyalty points earned: {} | Total points: {}".format(
+          self.order_points_earned, self.loyalty_points
+        ),
+        role="loyalty-points",
+      )
     )

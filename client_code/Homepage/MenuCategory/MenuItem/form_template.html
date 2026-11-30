@@ -1,7 +1,7 @@
 <div class="menu-item-row">
   <div class="menu-item-details">
-    <anvil-component type="Label" name="item_name" bind:text="self.item['name']" prop:role="menu-item-name"></anvil-component>
-    <anvil-component type="Label" name="item_price" bind:text="self.item['price_text']" prop:role="menu-item-price"></anvil-component>
+    <anvil-component type="Label" name="item_name" prop:role="menu-item-name" bind:text="self.item['name']"></anvil-component>
+    <anvil-component type="Label" name="item_price" prop:role="menu-item-price" bind:text="self.item['price_text']"></anvil-component>
   </div>
   <div class="menu-item-actions">
     <anvil-component type="Button" name="single_add_button" prop:text="Add +" prop:role="menu-add-button"></anvil-component>

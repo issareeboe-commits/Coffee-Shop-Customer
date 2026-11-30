@@ -512,6 +512,13 @@ color: %color:On Primary Container%;
   text-align: right;
 }
 
+.anvil-role-loyalty-points {
+  margin-top: 8px;
+  color: %color:Primary%;
+  font-size: 16px;
+  font-weight: 700;
+}
+
 .anvil-role-cart-empty-message {
   color: %color:On Surface Variant%;
 }
