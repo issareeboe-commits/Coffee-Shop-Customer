@@ -1,6 +1,6 @@
 allow_embedding: false
 dependencies: []
-name: M3 App 2
+name: Coffee Shop Customer
 package_name: M3_App
 renamed: true
 runtime_options:
