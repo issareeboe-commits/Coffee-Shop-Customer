@@ -1,6 +1,11 @@
 from ._anvil_designer import Form1Template
 from anvil import *
+import anvil.google.auth, anvil.google.drive
+from anvil.google.drive import app_files
 import anvil.server
+import anvil.tables as tables
+import anvil.tables.query as q
+from anvil.tables import app_tables
 import anvil.users
 from ..Cart import Cart
 
@@ -273,8 +278,9 @@ class Form1(Form1Template):
     else:
       self.order_pickup_time = selected_pickup_time
 
-    user = anvil.users.get_user()
-    if user is not None:
+    self.order_items = self.payment_items
+    self.order_total = self.payment_total
+    if anvil.users.get_user() is not None:
       point_result = anvil.server.call(
         "award_loyalty_points", self.payment_item_count
       )
@@ -286,9 +292,6 @@ class Form1(Form1Template):
     else:
       self.order_points_earned = 0
       self.loyalty_points = 0
-
-    self.order_items = self.payment_items
-    self.order_total = self.payment_total
     self.order_status_index = 0
     self.payment_items = []
     self.payment_total = 0
