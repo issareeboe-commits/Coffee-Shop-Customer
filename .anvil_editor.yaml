@@ -11,4 +11,5 @@ unique_ids:
   modules:
     Cart: '1796052559551.2792987972968334'
   scripts: {}
-  server_modules: {}
+  server_modules:
+    Loyalty: '1796096282218.6252825203791333'

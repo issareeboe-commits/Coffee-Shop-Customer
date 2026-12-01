@@ -1,4 +1,40 @@
 allow_embedding: false
+db_schema:
+  users:
+    client: none
+    columns:
+    - admin_ui: {}
+      name: email
+      type: string
+    - admin_ui: {}
+      name: enabled
+      type: bool
+    - admin_ui: {}
+      name: signed_up
+      type: datetime
+    - admin_ui: {}
+      name: last_login
+      type: datetime
+    - admin_ui: {}
+      name: password_hash
+      type: string
+    - admin_ui: {}
+      name: n_password_failures
+      type: number
+    - admin_ui: {}
+      name: confirmed_email
+      type: bool
+    - admin_ui: {}
+      name: confirmation_key
+      type: string
+    - admin_ui: {}
+      name: remembered_logins
+      type: simpleObject
+    - admin_ui: {}
+      name: loyalty_points
+      type: number
+    server: full
+    title: Users
 dependencies: []
 name: Coffee Shop Customer
 package_name: M3_App
@@ -12,5 +48,8 @@ services:
 - client_config: {enable_v2: true}
   server_config: {}
   source: /runtime/services/tables.yml
+- client_config: {allow_signup: true, confirm_email: true, use_email: true}
+  server_config: {user_table: users}
+  source: /runtime/services/anvil/users.yml
 startup: {module: Form1, type: form}
 startup_form: null

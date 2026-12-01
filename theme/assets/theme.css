@@ -642,6 +642,10 @@ color: %color:On Primary Container%;
   color: %color:Primary%;
 }
 
+.app-bar .app-bar-nav .anvil-role-membership-login {
+  color: %color:Primary%;
+}
+
 .app-bar select.form-control {
   height: 43px; /* 30px line height + 12px padding + 1px border */
 }

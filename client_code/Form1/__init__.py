@@ -1,5 +1,7 @@
 from ._anvil_designer import Form1Template
 from anvil import *
+import anvil.server
+import anvil.users
 from ..Cart import Cart
 
 
@@ -44,7 +46,6 @@ ORDER_STATUS_STEPS = [
   "Ready for pickup",
   "Completed",
 ]
-LOYALTY_POINTS_PER_CUP = 5
 PICKUP_TIME_OPTIONS = [
   "Pick Up Now",
   "30 minutes later",
@@ -64,15 +65,19 @@ class Form1(Form1Template):
     self.order_items = []
     self.order_total = 0
     self.order_points_earned = 0
+    self.order_member_email = None
     self.loyalty_points = 0
     self.pickup_time_choice = PICKUP_TIME_OPTIONS[0]
     self.custom_pickup_time = ""
     self.order_pickup_time = ""
+    self.current_page = "home"
+    self.refresh_membership_state()
 
     # Any code you write here will run before the form opens.
 
   @handle("menu_button", "click")
   def menu_button_click(self, **event_args):
+    self.current_page = "menu"
     self.content_panel.clear()
     self.content_panel.add_component(
       Label(text="DAYMADE MENU", role="menu-page-title")
@@ -97,6 +102,7 @@ class Form1(Form1Template):
 
   @handle("cart_button", "click")
   def cart_button_click(self, **event_args):
+    self.current_page = "cart"
     self.content_panel.clear()
     self.content_panel.add_component(
       Label(text="YOUR CART", role="menu-page-title")
@@ -147,6 +153,7 @@ class Form1(Form1Template):
     self.show_payment()
 
   def show_payment(self):
+    self.current_page = "payment"
     self.content_panel.clear()
     self.content_panel.add_component(
       Label(text="PAYMENT SUMMARY", role="menu-page-title")
@@ -233,10 +240,26 @@ class Form1(Form1Template):
     else:
       self.order_pickup_time = selected_pickup_time
 
+    member = anvil.users.get_user()
+    if member:
+      points_result = anvil.server.call(
+        "award_loyalty_points", self.payment_item_count
+      )
+      if not points_result["ok"]:
+        Notification(
+          points_result["message"],
+          timeout=3,
+          role="loyalty-points-error",
+        ).show()
+        return
+      self.order_points_earned = points_result["points_earned"]
+      self.loyalty_points = points_result["total_points"]
+      self.order_member_email = member["email"]
+    else:
+      self.order_points_earned = 0
+      self.order_member_email = None
     self.order_items = self.payment_items
     self.order_total = self.payment_total
-    self.order_points_earned = self.payment_item_count * LOYALTY_POINTS_PER_CUP
-    self.loyalty_points += self.order_points_earned
     self.order_status_index = 0
     self.payment_items = []
     self.payment_total = 0
@@ -255,10 +278,26 @@ class Form1(Form1Template):
     self.show_order_status()
 
   def show_order_status(self):
+    self.current_page = "order_status"
     self.content_panel.clear()
     self.content_panel.add_component(
       Label(text="ORDER STATUS", role="menu-page-title")
     )
+
+    if not anvil.users.get_user():
+      self.content_panel.add_component(
+        Label(
+          text="Log in for membership to earn and keep loyalty points.",
+          role="loyalty-points",
+        )
+      )
+    else:
+      self.content_panel.add_component(
+        Label(
+          text="Total loyalty points: {}".format(self.loyalty_points),
+          role="loyalty-points",
+        )
+      )
 
     if not self.order_items:
       self.content_panel.add_component(
@@ -291,11 +330,38 @@ class Form1(Form1Template):
     self.content_panel.add_component(
       Label(text="Order total: ฿{}".format(self.order_total), role="cart-total")
     )
-    self.content_panel.add_component(
-      Label(
-        text="Loyalty points earned: {} | Total points: {}".format(
-          self.order_points_earned, self.loyalty_points
-        ),
-        role="loyalty-points",
+    member = anvil.users.get_user()
+    if member and member["email"] == self.order_member_email:
+      self.content_panel.add_component(
+        Label(
+          text="Points earned this order: {}".format(self.order_points_earned),
+          role="loyalty-points",
+        )
       )
+
+  def refresh_membership_state(self):
+    member = anvil.users.get_user()
+    if member:
+      self.membership_login_button.text = "Log Out ({})".format(member["email"])
+      self.loyalty_points = anvil.server.call("get_loyalty_points")
+    else:
+      self.membership_login_button.text = "Log In for membership"
+      self.loyalty_points = 0
+
+  @handle("membership_login_button", "click")
+  def membership_login_button_click(self, **event_args):
+    if anvil.users.get_user():
+      anvil.users.logout()
+      self.refresh_membership_state()
+      if self.current_page == "order_status":
+        self.show_order_status()
+      return
+
+    anvil.users.login_with_form(
+      show_signup_option=True,
+      remember_by_default=True,
+      allow_cancel=True,
     )
+    self.refresh_membership_state()
+    if self.current_page == "order_status":
+      self.show_order_status()
