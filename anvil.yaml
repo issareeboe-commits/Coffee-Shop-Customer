@@ -3,34 +3,25 @@ db_schema:
   users:
     client: none
     columns:
-    - admin_ui: {}
+    - admin_ui: {width: 200}
       name: email
       type: string
-    - admin_ui: {}
+    - admin_ui: {width: 120}
       name: enabled
       type: bool
-    - admin_ui: {}
+    - admin_ui: {width: 160}
       name: signed_up
       type: datetime
-    - admin_ui: {}
-      name: last_login
-      type: datetime
-    - admin_ui: {}
+    - admin_ui: {width: 180}
       name: password_hash
       type: string
-    - admin_ui: {}
-      name: n_password_failures
-      type: number
-    - admin_ui: {}
+    - admin_ui: {width: 140}
       name: confirmed_email
       type: bool
-    - admin_ui: {}
-      name: confirmation_key
-      type: string
-    - admin_ui: {}
+    - admin_ui: {width: 200}
       name: remembered_logins
       type: simpleObject
-    - admin_ui: {}
+    - admin_ui: {width: 120}
       name: loyalty_points
       type: number
     server: full
@@ -48,7 +39,7 @@ services:
 - client_config: {enable_v2: true}
   server_config: {}
   source: /runtime/services/tables.yml
-- client_config: {allow_signup: true, confirm_email: true, use_email: true}
+- client_config: {allow_signup: true, confirm_email: false, enable_automatically: true, use_email: true}
   server_config: {user_table: users}
   source: /runtime/services/anvil/users.yml
 startup: {module: Form1, type: form}

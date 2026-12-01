@@ -642,8 +642,15 @@ color: %color:On Primary Container%;
   color: %color:Primary%;
 }
 
-.app-bar .app-bar-nav .anvil-role-membership-login {
+.app-bar .app-bar-nav .anvil-role-membership-login > button {
   color: %color:Primary%;
+  background: transparent;
+  border: 0;
+}
+
+.app-bar .app-bar-nav .anvil-role-membership-login > button:hover {
+  color: %color:On Primary Container%;
+  background-color: %color:Primary Container%;
 }
 
 .app-bar select.form-control {
