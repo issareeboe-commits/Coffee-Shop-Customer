@@ -8,6 +8,12 @@ import anvil.tables.query as q
 from anvil.tables import app_tables
 import anvil.users
 from ..Cart import Cart
+from ..RewardCatalog import (
+  REWARD_COSTS,
+  REWARD_IDS,
+  REWARD_IMAGES,
+  REWARD_NAMES,
+)
 
 
 MENU_CATEGORIES = [
@@ -139,6 +145,97 @@ class Form1(Form1Template):
       timeout=2.5,
       role="cart-added",
     ).show()
+
+  @handle("rewards_button", "click")
+  def rewards_button_click(self, **event_args):
+    self.show_rewards()
+
+  def show_rewards(self):
+    self.refresh_membership_status()
+    is_logged_in = anvil.users.get_user() is not None
+    self.content_panel.clear()
+    rewards_banner = Image(source="_/theme/RewardCatalog.JPG")
+    rewards_banner.role = "rewards-banner"
+    self.content_panel.add_component(rewards_banner)
+    self.content_panel.add_component(
+      Label(text="REDEEM REWARDS", role="menu-page-title")
+    )
+
+    if is_logged_in:
+      self.content_panel.add_component(
+        Label(
+          text="Your points: {}".format(self.loyalty_points),
+          role="loyalty-points",
+        )
+      )
+      self.content_panel.add_component(
+        Label(
+          text="Choose a Daymade reward to redeem with your points.",
+          role="payment-instruction",
+        )
+      )
+    else:
+      self.content_panel.add_component(
+        Label(
+          text="Log in or sign up to see your points and redeem rewards.",
+          role="payment-instruction",
+        )
+      )
+      login_button = Button(text="Log In or Sign Up")
+      login_button.role = "cart-action-button"
+      login_button.add_event_handler("click", self.rewards_login_button_click)
+      self.content_panel.add_component(login_button)
+
+    reward_items = []
+    for reward_id in REWARD_IDS:
+      points_cost = REWARD_COSTS[reward_id]
+      can_redeem = is_logged_in and self.loyalty_points >= points_cost
+      if not is_logged_in:
+        status_text = "Log in to redeem"
+      elif can_redeem:
+        status_text = "Ready to redeem"
+      else:
+        points_needed = points_cost - self.loyalty_points
+        status_text = "{} more points needed".format(points_needed)
+      reward_items.append({
+        "id": reward_id,
+        "name": REWARD_NAMES[reward_id],
+        "points": points_cost,
+        "image": REWARD_IMAGES[reward_id],
+        "can_redeem": can_redeem,
+        "status_text": status_text,
+      })
+
+    rewards_panel = RepeatingPanel()
+    rewards_panel.item_template = "M3_App.Form1.RewardItem"
+    rewards_panel.items = reward_items
+    rewards_panel.role = "reward-grid"
+    rewards_panel.add_event_handler(
+      "x-redeem-reward", self.reward_redeem_requested
+    )
+    self.content_panel.add_component(rewards_panel)
+
+  def rewards_login_button_click(self, **event_args):
+    user = anvil.users.login_with_form(
+      show_signup_option=True,
+      allow_cancel=True,
+    )
+    if user is not None:
+      self.show_rewards()
+
+  def reward_redeem_requested(self, reward_id, **event_args):
+    if anvil.users.get_user() is None:
+      Notification("Log in to redeem a reward.", timeout=2.5).show()
+      return
+
+    result = anvil.server.call("redeem_reward", reward_id)
+    self.loyalty_points = result["total_points"]
+    if result["ok"]:
+      self.membership_login_button.text = "Member: {} pts".format(
+        self.loyalty_points
+      )
+    Notification(result["message"], timeout=2.5).show()
+    self.show_rewards()
 
   @handle("cart_button", "click")
   def cart_button_click(self, **event_args):

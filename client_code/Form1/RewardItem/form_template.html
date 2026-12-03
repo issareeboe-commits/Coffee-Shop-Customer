@@ -1,0 +1,11 @@
+<anvil-form container="ColumnPanel">
+  <div class="reward-card">
+    <div class="reward-card-art">
+      <anvil-component type="Image" name="reward_image" prop:role="reward-image" bind:source="self.item['image']" bind:alt_text="self.item['name']"></anvil-component>
+    </div>
+    <anvil-component type="Label" name="reward_name" prop:role="reward-name" bind:text="self.item['name']"></anvil-component>
+    <anvil-component type="Label" name="reward_cost" prop:role="reward-cost" bind:text="'{} points'.format(self.item['points'])"></anvil-component>
+    <anvil-component type="Label" name="reward_status" prop:role="reward-status" bind:text="self.item['status_text']"></anvil-component>
+    <anvil-component type="Button" name="redeem_button" prop:text="Redeem" prop:role="reward-redeem-button"></anvil-component>
+  </div>
+</anvil-form>

@@ -1,5 +1,36 @@
 allow_embedding: false
 db_schema:
+  reward_redemptions:
+    client: none
+    columns:
+    - admin_ui: {order: 0, width: 200}
+      client_hidden: true
+      name: user
+      target: users
+      type: link_single
+    - admin_ui: {order: 1, width: 200}
+      client_hidden: false
+      name: reward_id
+      type: string
+    - admin_ui: {order: 2, width: 240}
+      client_hidden: false
+      name: reward_name
+      type: string
+    - admin_ui: {order: 3, width: 140}
+      client_hidden: false
+      name: points_spent
+      type: number
+    - admin_ui: {order: 4, width: 200}
+      client_hidden: false
+      name: redeemed_at
+      type: datetime
+    - admin_ui: {order: 5, width: 140}
+      client_hidden: false
+      name: status
+      type: string
+    indexes: []
+    server: full
+    title: Reward Redemptions
   users:
     client: none
     columns:
@@ -61,5 +92,6 @@ services:
 - client_config: {}
   server_config: {}
   source: /runtime/services/google.yml
+- {source: /runtime/services/anvil/tests.yml}
 startup: {module: Form1, type: form}
 startup_form: null
