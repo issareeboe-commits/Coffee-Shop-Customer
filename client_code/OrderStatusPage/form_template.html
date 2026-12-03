@@ -1,0 +1,10 @@
+<anvil-form container="ColumnPanel">
+  <anvil-component type="Label" name="page_title" prop:text="ORDER STATUS" prop:role="menu-page-title"></anvil-component>
+  <anvil-component type="Label" name="empty_message" prop:text="No confirmed order yet." prop:role="cart-empty-message"></anvil-component>
+  <anvil-component type="Label" name="confirmation_message" prop:text="Your order has been confirmed." prop:role="order-status-message"></anvil-component>
+  <anvil-component type="Label" name="pickup_time_message" prop:role="order-status-message"></anvil-component>
+  <anvil-component type="Label" name="status_steps_message" prop:role="order-status-steps"></anvil-component>
+  <anvil-component type="RepeatingPanel" name="order_items_panel" prop:item_template="M3_App.Form1.CartItem" prop:role="cart-items"></anvil-component>
+  <anvil-component type="Label" name="order_total_label" prop:role="cart-total"></anvil-component>
+  <anvil-component type="Label" name="points_label" prop:role="loyalty-points"></anvil-component>
+</anvil-form>

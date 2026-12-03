@@ -1,4 +1,4 @@
-<anvil-form container="HtmlTemplate" prop:html="@theme:standard-page.html">
-  <anvil-component type="ColumnPanel" name="content_panel" container:slot="default"></anvil-component>
-  <anvil-component type="FlowPanel" name="navbar_links" container:slot="nav-right"></anvil-component>
+<anvil-form container="ColumnPanel">
+  <anvil-component type="Label" name="page_title" prop:text="DAYMADE MENU" prop:role="menu-page-title"></anvil-component>
+  <anvil-component type="RepeatingPanel" name="categories_panel" prop:item_template="M3_App.Form1.MenuCategory" prop:role="menu-category-grid"></anvil-component>
 </anvil-form>

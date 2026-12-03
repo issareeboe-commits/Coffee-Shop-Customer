@@ -1,0 +1,12 @@
+<anvil-form container="ColumnPanel">
+  <anvil-component type="Label" name="page_title" prop:text="CONFIRM YOUR ORDER" prop:role="menu-page-title"></anvil-component>
+  <anvil-component type="Label" name="instruction_label" prop:text="Please check your order before confirming." prop:role="payment-instruction"></anvil-component>
+  <anvil-component type="Label" name="empty_message" prop:text="There is no order waiting for confirmation." prop:role="cart-empty-message"></anvil-component>
+  <anvil-component type="RepeatingPanel" name="payment_items_panel" prop:item_template="M3_App.Form1.CartItem" prop:role="cart-items"></anvil-component>
+  <anvil-component type="Label" name="payment_total_label" prop:role="cart-total"></anvil-component>
+  <anvil-component type="Label" name="schedule_pickup_label" prop:text="Schedule Pickup" prop:role="payment-instruction"></anvil-component>
+  <anvil-component type="DropDown" name="pickup_time_dropdown"></anvil-component>
+  <anvil-component type="TextBox" name="pickup_time_input" prop:placeholder="Enter your pickup time"></anvil-component>
+  <anvil-component type="Button" name="confirm_button" prop:text="Confirm Order" prop:role="cart-confirm-button"></anvil-component>
+  <anvil-component type="Button" name="back_button" prop:text="Back to Menu" prop:role="cart-action-button"></anvil-component>
+</anvil-form>

@@ -1,0 +1,8 @@
+<anvil-form container="ColumnPanel">
+  <anvil-component type="Label" name="page_title" prop:text="YOUR CART" prop:role="menu-page-title"></anvil-component>
+  <anvil-component type="Label" name="empty_message" prop:text="Your cart is empty." prop:role="cart-empty-message"></anvil-component>
+  <anvil-component type="RepeatingPanel" name="cart_items_panel" prop:item_template="M3_App.Form1.CartItem" prop:role="cart-items"></anvil-component>
+  <anvil-component type="Label" name="cart_total_label" prop:role="cart-total"></anvil-component>
+  <anvil-component type="Button" name="checkout_button" prop:text="Checkout" prop:role="cart-confirm-button"></anvil-component>
+  <anvil-component type="Button" name="back_button" prop:text="Back to Menu" prop:role="cart-action-button"></anvil-component>
+</anvil-form>
